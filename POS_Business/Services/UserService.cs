@@ -82,6 +82,8 @@ namespace POS_Business.Services
 
         public UserDto GetUserByID(int userID)
         {
+            Session.Require(Perm.UsersView);
+
             User user = _userRepository.GetUserByID(userID);
             if (user == null) return null;
 
@@ -126,7 +128,7 @@ namespace POS_Business.Services
         {
             Session.Require(Perm.UsersManage);
 
-            return _userRepository.ChangePassword(userID, PasswordHasher.HashPassword(OldPassword), 
+            return _userRepository.ChangePassword(userID, PasswordHasher.HashPassword(OldPassword),
                 PasswordHasher.HashPassword(Newpassword));
         }
 

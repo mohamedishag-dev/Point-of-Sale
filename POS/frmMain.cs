@@ -29,30 +29,35 @@ namespace POS
 
         private void btnCashier_Click(object sender, EventArgs e)
         {
+            Session.Has(Perm.SalesCreate);
             var frm = _serviceProvider.GetRequiredService<frmSale>();
             frm.ShowDialog();
         }
 
         private void btnProducts_Click(object sender, EventArgs e)
         {
+            Session.Has(Perm.ProductsView);
             var frm = _serviceProvider.GetRequiredService<frmListProducts>();
             frm.ShowDialog();
         }
 
         private void btnSuppliers_Click(object sender, EventArgs e)
         {
+            Session.Has(Perm.SuppliersView);
             var frm = _serviceProvider.GetRequiredService<frmListSupplier>();
             frm.ShowDialog();
         }
 
         private void btnSettings_Click(object sender, EventArgs e)
         {
+            Session.Has(Perm.SettingsManage);
             var frm = _serviceProvider.GetRequiredService<frmSettings>();
             frm.ShowDialog();
         }
 
         private void btnPurchases_Click(object sender, EventArgs e)
         {
+            Session.Has(Perm.PurchasesReceive);
             var frm = _serviceProvider.GetRequiredService<frmLisPurchases>();
             frm.ShowDialog();
         }
@@ -84,10 +89,9 @@ namespace POS
             }
         }
 
-
         private void btnInventory_Click(object sender, EventArgs e)
         {
-
+            Session.Has(Perm.InventoryView);
             var frm = _serviceProvider.GetRequiredService<frmListStock>();
             frm.ShowDialog();
         }
@@ -97,22 +101,20 @@ namespace POS
             MessageBox.Show("هذه الميزة لم يتم تنفيذها بعد!", "غير جاهزة!", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
 
         }
+   
         private void btnReturns_Click(object sender, EventArgs e)
         {
+            Session.Has(Perm.ReturnsCreate);
             MessageBox.Show("هذه الميزة لم يتم تنفيذها بعد!", "غير جاهزة!", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
 
         }
 
         private void btnReports_Click(object sender, EventArgs e)
         {
-
+            Session.Has(Perm.ReportsExport);
             MessageBox.Show("هذه الميزة لم يتم تنفيذها بعد!", "غير جاهزة!", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-
         }
-
-      
-
-   
+       
     }
 
 }

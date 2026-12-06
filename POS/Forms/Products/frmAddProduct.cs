@@ -1,7 +1,6 @@
 ﻿using POS.Helpers;
 using POS_Business.Security;
 using POS_Business.Security.Products;
-using POS_Business.Security.Users;
 using POS_Business.Services;
 using POS_Business.Servicies;
 using POS_Business.Validations;
@@ -14,8 +13,11 @@ namespace POS.Products
 {
     public partial class frmAddProduct : Form
     {
-        private int productID = -1;
+        public enum enMode { AddNew = 0, Update = 1 };
+        public enMode Mode = enMode.AddNew;
         private ProductDto _product;
+        public int productID = -1;
+
         private readonly IProductService _productService;
         private readonly ICategoryService _categoryService;
 
@@ -39,7 +41,38 @@ namespace POS.Products
             cbUnits.SelectedIndex = 0;
             cbCategories.SelectedIndex = 0;
             btnRemoveImage.Visible = false;
-            MessageBox.Show("مطلوب (SKU) كود الصنف");
+
+            if (Mode == enMode.Update)
+                _FillProductInfo();
+        }
+
+        private void _FillProductInfo()
+        {
+            _product = _productService.GetProductByID(productID);
+
+            if (_product == null)
+            {
+                MessageBox.Show("لا يوجد منتج بالرقم = " + productID, "المنتج غير موجود", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                this.Close();
+                return;
+            }
+
+            this.Text = "تعديل بيانات المنتج";
+            txtProductName.Text = _product.ProductName;
+            txtKSU.Text = _product.SKU;
+            txtBarcode.Text = _product.Barcode;
+            txtDescription.Text = _product.Description;
+            txtPrice.Text = _product.Price.ToString();
+          //  cbUnits.SelectedIndex = _categoryService.GetByUnitName (_product.UnitID);
+       //     cbCategories.SelectedIndex = cbCategories.FindString( _product.CategoryID;
+            txtCreatedAt.Text = _product.CreatedAt.ToShortDateString();
+
+            //load product image incase it was set.
+            if (!string.IsNullOrEmpty(_product.ImagePath))
+                pbProductImage.ImageLocation = _product.ImagePath;
+
+            //hide/show the remove linke incase there is no image for the product.
+            btnRemoveImage.Visible = (!string.IsNullOrEmpty(_product.ImagePath));
         }
 
         private void _FillUnitsInComoboBox()
@@ -103,7 +136,7 @@ namespace POS.Products
             //_product.ImagePath contains the old Image, we check if it changed then we copy the new image
             if (_product.ImagePath != pbProductImage.ImageLocation)
             {
-                if (_product.ImagePath != "")
+                if (!string.IsNullOrEmpty(_product.ImagePath))
                 {
                     //first we delete the old image from the folder in case there is any.
 
@@ -146,7 +179,6 @@ namespace POS.Products
             if (!_HandleProductImage())
                 return;
 
-
             _product.ProductName = txtProductName.Text;
             _product.SKU = txtKSU.Text;
             _product.Barcode = txtBarcode.Text;
@@ -157,7 +189,11 @@ namespace POS.Products
 
             try
             {
-                bool success = _productService.AddProduct(_product);
+                bool success;
+                if (Mode == enMode.Update)
+                    success = _productService.UpdateProduct(_product);
+                else
+                    success = _productService.AddProduct(_product);
 
                 if (success)
                 {

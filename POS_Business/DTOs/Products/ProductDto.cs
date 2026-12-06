@@ -1,4 +1,5 @@
-﻿using System;
+﻿using POS_Business.DTOs.Products;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -10,7 +11,9 @@ namespace POS_Business.Security.Products
     {
         public int ProductID { get; set; }
         public int CategoryID { get; set; }
+        public CategoryDto Category { get; set; }
         public int UnitID { get; set; }
+        public UnitDto Unit { get; set; }
         public string ProductName { get; set; }
         public string SKU { get; set; }
         public string Barcode { get; set; }

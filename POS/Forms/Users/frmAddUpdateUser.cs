@@ -1,4 +1,4 @@
-﻿using POS.Properties;
+﻿using POS.Helpers;
 using POS_Business.Interfaces;
 using POS_Business.Security.Users;
 using POS_Business.Services;
@@ -6,6 +6,8 @@ using POS_Business.Validations;
 using System;
 using System.ComponentModel;
 using System.Data;
+using System.Drawing;
+using System.IO;
 using System.Windows.Forms;
 
 namespace POS.Forms
@@ -15,11 +17,12 @@ namespace POS.Forms
         private readonly IUserService _userService;
         private readonly IRoleService _roleService;
         public enum enMode { AddNew = 0, Update = 1 };
-        public int UserID = -1;
-        public UserDto _UserDto;
+        public int userID = -1;
+        public UserDto _user;
         public enMode Mode;
 
-        public frmAddUpdateUser(IUserService userService, IRoleService roleService)
+        public frmAddUpdateUser(IUserService userService,
+            IRoleService roleService)
         {
             InitializeComponent();
             _userService = userService;
@@ -29,13 +32,12 @@ namespace POS.Forms
 
         private void frmAddUpdateUser_Load(object sender, EventArgs e)
         {
-            circlepbUserImage.Image = Resources.Male_512;
-            llRemoveImage.Visible = false;
             _FillRolesInComoboBox();
             cmbRole.SelectedIndex = 1;
+            llRemoveImage.Visible = false;
 
             if (Mode == enMode.Update)
-                _LoadData();
+                _FillUserInof();
 
         }
 
@@ -50,42 +52,90 @@ namespace POS.Forms
 
         }
 
-        private void _LoadData()
+        private void _FillUserInof()
         {
+            _user = _userService.GetUserByID(userID);
 
-            _UserDto = _userService.GetUserByID(UserID);
-
-            if (_UserDto == null)
+            if (_user == null)
             {
-                MessageBox.Show("لا يوجد مستخدم بالرقم = " + UserID, "المستخدم غير موجود", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                MessageBox.Show("لا يوجد مستخدم بالرقم = " + userID, "المستخدم غير موجود", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 this.Close();
                 return;
             }
 
-            Text = "تعديل بيانات المستخدم";
+            this.Text = "تعديل بيانات المستخدم";
             //the following code will not be executed if the user was not found
-            txtFullName.Text = _UserDto.FullName;
-            txtUserName.Text = _UserDto.Username;
-            txtPhone.Text = _UserDto.Phone;
-            txtEmail.Text = _UserDto.Email;
-            txtAddress.Text = _UserDto.Address;
-            txtEmail.Text = _UserDto.Email;
-            cmbRole.SelectedIndex = cmbRole.FindString(_UserDto.Role.RoleName);
-            checkbIsActive.Checked = _UserDto.IsActive;
+            txtFullName.Text = _user.FullName;
+            txtUserName.Text = _user.Username;
+            txtPhone.Text = _user.Phone;
+            txtEmail.Text = _user.Email;
+            txtAddress.Text = _user.Address;
+            txtEmail.Text = _user.Email;
+            cmbRole.SelectedIndex = cmbRole.FindString(_user.Role.RoleName);
+            checkbIsActive.Checked = _user.IsActive;
 
+            txtPassword.Text = "0000";
             txtPassword.Enabled = false;
+            txtConfirmPassword.Text = "0000";
             txtConfirmPassword.Enabled = false;
-            txtPassword.Text = "0";
-            txtConfirmPassword.Text = "0";
 
             //load user image incase it was set.
-            if (_UserDto.ImagePath != string.Empty)
-                circlepbUserImage.ImageLocation = _UserDto.ImagePath;
-
-
+            if (!string.IsNullOrEmpty(_user.ImagePath))
+            {
+                pbUserImage.ImageLocation = _user.ImagePath;
+                pbUserImage.Image = Image.FromFile(pbUserImage.ImageLocation);
+            }
             //hide/show the remove linke incase there is no image for the user.
-            llRemoveImage.Visible = (_UserDto.ImagePath != "");
+            llRemoveImage.Visible = (_user.ImagePath != null);
 
+        }
+
+        private bool _HandleUserImage()
+        {
+
+            //this procedure will handle the user image,
+            //it will take care of deleting the old image from the folder
+            //in case the image changed. and it will rename the new image with guid and 
+            // place it in the images folder.
+
+
+            //_user.ImagePath contains the old Image, we check if it changed then we copy the new image
+            if (_user.ImagePath != pbUserImage.ImageLocation)
+            {
+                if (!string.IsNullOrEmpty(_user.ImagePath))
+                {
+                    //first we delete the old image from the folder in case there is any.
+
+                    try
+                    {
+                        File.Delete(_user.ImagePath);
+                    }
+                    catch (IOException)
+                    {
+                        // We could not delete the file.
+                        //log it later   
+                    }
+                }
+
+                if (pbUserImage.ImageLocation != null)
+                {
+                    //then we copy the new image to the image folder after we rename it
+                    string SourceImageFile = pbUserImage.ImageLocation.ToString();
+
+                    if (Util.CopyUserImage(ref SourceImageFile))
+                    {
+                        pbUserImage.ImageLocation = SourceImageFile;
+                        return true;
+                    }
+                    else
+                    {
+                        MessageBox.Show("Error Copying Image File", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        return false;
+                    }
+                }
+
+            }
+            return true;
         }
 
         private void txtPhone_KeyPress(object sender, KeyPressEventArgs e)
@@ -108,20 +158,22 @@ namespace POS.Forms
                 return;
             }
 
-            int roleID = _roleService.GetByRoleName(cmbRole.Text).RoleID;
+            if (!_HandleUserImage())
+                return;
+
 
             CreateUserDto createUserDto = new CreateUserDto
             {
-                UserID = _UserDto.UserID,
+                UserID = _user.UserID,
                 FullName = txtFullName.Text.Trim(),
                 Username = txtUserName.Text.Trim(),
                 Password = txtPassword.Text,
                 Phone = txtPhone.Text,
                 Email = txtEmail.Text,
                 Address = txtAddress.Text.Trim(),
-                ImagePath = circlepbUserImage.ImageLocation,
+                ImagePath = pbUserImage.ImageLocation,
                 IsActive = checkbIsActive.Checked,
-                RoleID = roleID
+                RoleID = _roleService.GetByRoleName(cmbRole.Text).RoleID
             };
 
             try
@@ -220,8 +272,7 @@ namespace POS.Forms
         private void llRemoveImage_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
             llRemoveImage.Visible = false;
-            circlepbUserImage.ImageLocation = null;
-            circlepbUserImage.Image = Resources.Male_512;
+            pbUserImage.ImageLocation = null;
 
         }
 
@@ -235,7 +286,7 @@ namespace POS.Forms
             {
                 // Process the selected file
                 string selectedFilePath = openFileDialog1.FileName;
-                circlepbUserImage.Load(selectedFilePath);
+                pbUserImage.Load(selectedFilePath);
                 llRemoveImage.Visible = true;
                 // ...
             }

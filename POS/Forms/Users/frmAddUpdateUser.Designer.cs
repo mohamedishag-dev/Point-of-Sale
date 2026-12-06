@@ -53,10 +53,10 @@
             this.panel1 = new System.Windows.Forms.Panel();
             this.llOpenFileDialog = new System.Windows.Forms.LinkLabel();
             this.llRemoveImage = new System.Windows.Forms.LinkLabel();
-            this.circlepbUserImage = new CirclePictureBox();
+            this.pbUserImage = new CirclePictureBox();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
             this.panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.circlepbUserImage)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pbUserImage)).BeginInit();
             this.SuspendLayout();
             // 
             // openFileDialog1
@@ -352,16 +352,17 @@
             this.llRemoveImage.Text = "حذف ";
             this.llRemoveImage.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.llRemoveImage_LinkClicked);
             // 
-            // circlepbUserImage
+            // pbUserImage
             // 
-            this.circlepbUserImage.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.circlepbUserImage.Location = new System.Drawing.Point(195, 10);
-            this.circlepbUserImage.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            this.circlepbUserImage.Name = "circlepbUserImage";
-            this.circlepbUserImage.Size = new System.Drawing.Size(90, 90);
-            this.circlepbUserImage.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.circlepbUserImage.TabIndex = 219;
-            this.circlepbUserImage.TabStop = false;
+            this.pbUserImage.BackColor = System.Drawing.SystemColors.Control;
+            this.pbUserImage.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.pbUserImage.Location = new System.Drawing.Point(195, 10);
+            this.pbUserImage.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            this.pbUserImage.Name = "pbUserImage";
+            this.pbUserImage.Size = new System.Drawing.Size(90, 90);
+            this.pbUserImage.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pbUserImage.TabIndex = 219;
+            this.pbUserImage.TabStop = false;
             // 
             // frmAddUpdateUser
             // 
@@ -369,7 +370,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
             this.ClientSize = new System.Drawing.Size(496, 617);
-            this.Controls.Add(this.circlepbUserImage);
+            this.Controls.Add(this.pbUserImage);
             this.Controls.Add(this.llOpenFileDialog);
             this.Controls.Add(this.llRemoveImage);
             this.Controls.Add(this.panel1);
@@ -403,7 +404,7 @@
             this.Load += new System.EventHandler(this.frmAddUpdateUser_Load);
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).EndInit();
             this.panel1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.circlepbUserImage)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pbUserImage)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -432,7 +433,7 @@
         private System.Windows.Forms.Label labelUserName;
         private System.Windows.Forms.ComboBox cmbRole;
         private System.Windows.Forms.Panel panel1;
-        private CirclePictureBox circlepbUserImage;
+        private CirclePictureBox pbUserImage;
         private System.Windows.Forms.LinkLabel llOpenFileDialog;
         private System.Windows.Forms.LinkLabel llRemoveImage;
     }

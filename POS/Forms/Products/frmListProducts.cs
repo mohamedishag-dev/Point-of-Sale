@@ -26,30 +26,30 @@ namespace POS.Products
             cbFilterBy.SelectedIndex = 0;
             dgvProducts.RowTemplate.Height = 35;
             dgvProducts.DataSource = _dtAllProducts;
-            dgvProducts.Columns.RemoveAt(0);
-
+            
+            dgvProducts.Columns["ProductID"].Visible = false;
             _FillCategoriesAndUnits();
 
             if (dgvProducts.Rows.Count > 0)
             {
-                dgvProducts.Columns[0].Width = 70;
+                dgvProducts.Columns[1].Width = 70;
 
-                dgvProducts.Columns[1].Width = 120;
+                dgvProducts.Columns[2].Width = 120;
 
-                dgvProducts.Columns[2].HeaderText = "اسم المنتج";
-                dgvProducts.Columns[2].Width = 150;
+                dgvProducts.Columns[3].HeaderText = "اسم المنتج";
+                dgvProducts.Columns[3].Width = 150;
 
-                dgvProducts.Columns[3].HeaderText = "السعر";
-                dgvProducts.Columns[3].Width = 60;
+                dgvProducts.Columns[4].HeaderText = "السعر";
+                dgvProducts.Columns[4].Width = 60;
 
-                dgvProducts.Columns[4].HeaderText = "الوحدة";
-                dgvProducts.Columns[4].Width = 50;
+                dgvProducts.Columns[5].HeaderText = "الوحدة";
+                dgvProducts.Columns[5].Width = 50;
 
-                dgvProducts.Columns[5].HeaderText = "الكمية المتاحة";
-                dgvProducts.Columns[5].Width = 80;
+                dgvProducts.Columns[6].HeaderText = "الكمية المتاحة";
+                dgvProducts.Columns[6].Width = 80;
 
             }
-
+         
         }
 
         private void _FillCategoriesAndUnits()
@@ -123,27 +123,63 @@ namespace POS.Products
             _dtAllProducts.DefaultView.RowFilter = "";
         }
 
-        private void btnAddUser_Click(object sender, EventArgs e)
+        private void btnAddProduct_Click(object sender, EventArgs e)
         {
-
             var frm = POS.Program.ServiceProvider.GetRequiredService<frmAddProduct>();
             frm.ShowDialog();
+            frmListProducts_Load(null, null);
         }
 
         private void btnAddCategory_Click(object sender, EventArgs e)
         {
             var frm = POS.Program.ServiceProvider.GetRequiredService<frmAddCategory>();
             frm.ShowDialog();
+            frmListProducts_Load(null, null);
         }
 
         private void addToolStripMenuItem_Click(object sender, EventArgs e)
         {
             var frm = POS.Program.ServiceProvider.GetRequiredService<frmAddCategory>();
             frm.ShowDialog();
+            frmListProducts_Load(null, null);
         }
 
-        private void deleteToolStripMenuItem_Click(object sender, EventArgs e)
+        private void toolStripMenuItemAddProduct_Click(object sender, EventArgs e)
         {
+            var frm = POS.Program.ServiceProvider.GetRequiredService<frmAddProduct>();
+            frm.ShowDialog();
+            frmListProducts_Load(null, null);
+        }
+
+        private void toolStripMenuItemUpdate_Click(object sender, EventArgs e)
+        {
+            if (dgvProducts.CurrentRow == null)
+            {
+                MessageBox.Show("اختر منتجًا أولًا");
+                return;
+            }
+
+            var frm = POS.Program.ServiceProvider.GetRequiredService<frmAddProduct>();
+            frm.productID = (int)dgvProducts.CurrentRow.Cells[0].Value;
+            frm.Mode = frmAddProduct.enMode.Update;
+            frm.ShowDialog();
+            frmListProducts_Load(null, null);
+        }
+
+        private void toolStripMenuItemDelete_Click(object sender, EventArgs e)
+        {
+
+            if (MessageBox.Show("هل أنت متأكد أنك تريد حذف المنتج [" + dgvProducts.CurrentRow.Cells[0].Value + "]؟",
+                "تأكيد الحذف", MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK)
+            {
+                if (_productService.DeleteProduct((int)dgvProducts.CurrentRow.Cells[0].Value))
+                {
+                    MessageBox.Show("تم حذف المنتج بنجاح.", "تم بنجاح", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    frmListProducts_Load(null, null);
+                }
+                else
+                    MessageBox.Show("لم يتم حذف المنتج لأن هناك بيانات مرتبطة به.", "خطأ", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
 
         }
     }

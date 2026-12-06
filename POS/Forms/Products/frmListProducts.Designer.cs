@@ -43,7 +43,7 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle11 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle12 = new System.Windows.Forms.DataGridViewCellStyle();
             this.btnAddCategory = new System.Windows.Forms.Button();
-            this.btnAddUser = new System.Windows.Forms.Button();
+            this.btnAddProduct = new System.Windows.Forms.Button();
             this.lblFilter = new System.Windows.Forms.Label();
             this.txtFilterValue = new System.Windows.Forms.TextBox();
             this.cbFilterBy = new System.Windows.Forms.ComboBox();
@@ -58,6 +58,11 @@
             this.deleteToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripMenuItem2 = new System.Windows.Forms.ToolStripSeparator();
             this.dgvProducts = new System.Windows.Forms.DataGridView();
+            this.cmsProducts = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.toolStripMenuItemAddProduct = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripMenuItemUpdate = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripMenuItemDelete = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
             this.btnClose = new System.Windows.Forms.Button();
             this.listView1 = new System.Windows.Forms.ListView();
             this.panel2.SuspendLayout();
@@ -65,6 +70,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvCategories)).BeginInit();
             this.cmsCategories.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvProducts)).BeginInit();
+            this.cmsProducts.SuspendLayout();
             this.SuspendLayout();
             // 
             // btnAddCategory
@@ -76,7 +82,7 @@
             this.btnAddCategory.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnAddCategory.Font = new System.Drawing.Font("Times New Roman", 14.25F, System.Drawing.FontStyle.Bold);
             this.btnAddCategory.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(27)))), ((int)(((byte)(36)))), ((int)(((byte)(48)))));
-            this.btnAddCategory.Location = new System.Drawing.Point(1010, 239);
+            this.btnAddCategory.Location = new System.Drawing.Point(1010, 189);
             this.btnAddCategory.Name = "btnAddCategory";
             this.btnAddCategory.Size = new System.Drawing.Size(101, 31);
             this.btnAddCategory.TabIndex = 35;
@@ -85,30 +91,30 @@
             this.btnAddCategory.UseVisualStyleBackColor = false;
             this.btnAddCategory.Click += new System.EventHandler(this.btnAddCategory_Click);
             // 
-            // btnAddUser
+            // btnAddProduct
             // 
-            this.btnAddUser.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(232)))), ((int)(((byte)(240)))));
-            this.btnAddUser.FlatAppearance.BorderSize = 0;
-            this.btnAddUser.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(5)))), ((int)(((byte)(46)))), ((int)(((byte)(44)))));
-            this.btnAddUser.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(118)))), ((int)(((byte)(110)))));
-            this.btnAddUser.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnAddUser.Font = new System.Drawing.Font("Times New Roman", 14.25F, System.Drawing.FontStyle.Bold);
-            this.btnAddUser.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(27)))), ((int)(((byte)(36)))), ((int)(((byte)(48)))));
-            this.btnAddUser.Location = new System.Drawing.Point(12, 35);
-            this.btnAddUser.Name = "btnAddUser";
-            this.btnAddUser.Size = new System.Drawing.Size(159, 39);
-            this.btnAddUser.TabIndex = 34;
-            this.btnAddUser.Text = "اضافة منتج";
-            this.btnAddUser.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
-            this.btnAddUser.UseVisualStyleBackColor = false;
-            this.btnAddUser.Click += new System.EventHandler(this.btnAddUser_Click);
+            this.btnAddProduct.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(232)))), ((int)(((byte)(240)))));
+            this.btnAddProduct.FlatAppearance.BorderSize = 0;
+            this.btnAddProduct.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(5)))), ((int)(((byte)(46)))), ((int)(((byte)(44)))));
+            this.btnAddProduct.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(118)))), ((int)(((byte)(110)))));
+            this.btnAddProduct.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAddProduct.Font = new System.Drawing.Font("Times New Roman", 14.25F, System.Drawing.FontStyle.Bold);
+            this.btnAddProduct.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(27)))), ((int)(((byte)(36)))), ((int)(((byte)(48)))));
+            this.btnAddProduct.Location = new System.Drawing.Point(12, 12);
+            this.btnAddProduct.Name = "btnAddProduct";
+            this.btnAddProduct.Size = new System.Drawing.Size(159, 39);
+            this.btnAddProduct.TabIndex = 34;
+            this.btnAddProduct.Text = "اضافة منتج";
+            this.btnAddProduct.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnAddProduct.UseVisualStyleBackColor = false;
+            this.btnAddProduct.Click += new System.EventHandler(this.btnAddProduct_Click);
             // 
             // lblFilter
             // 
             this.lblFilter.AutoSize = true;
             this.lblFilter.Font = new System.Drawing.Font("Times New Roman", 14.25F, System.Drawing.FontStyle.Bold);
             this.lblFilter.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(27)))), ((int)(((byte)(36)))), ((int)(((byte)(48)))));
-            this.lblFilter.Location = new System.Drawing.Point(654, 43);
+            this.lblFilter.Location = new System.Drawing.Point(654, 20);
             this.lblFilter.Name = "lblFilter";
             this.lblFilter.Size = new System.Drawing.Size(37, 22);
             this.lblFilter.TabIndex = 33;
@@ -119,7 +125,7 @@
             this.txtFilterValue.BackColor = System.Drawing.Color.White;
             this.txtFilterValue.Font = new System.Drawing.Font("Times New Roman", 14.25F, System.Drawing.FontStyle.Bold);
             this.txtFilterValue.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(27)))), ((int)(((byte)(36)))), ((int)(((byte)(48)))));
-            this.txtFilterValue.Location = new System.Drawing.Point(353, 42);
+            this.txtFilterValue.Location = new System.Drawing.Point(353, 19);
             this.txtFilterValue.Multiline = true;
             this.txtFilterValue.Name = "txtFilterValue";
             this.txtFilterValue.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
@@ -140,7 +146,7 @@
             "SKU",
             "Barcode",
             "اسم المنتج"});
-            this.cbFilterBy.Location = new System.Drawing.Point(526, 39);
+            this.cbFilterBy.Location = new System.Drawing.Point(526, 16);
             this.cbFilterBy.Name = "cbFilterBy";
             this.cbFilterBy.Size = new System.Drawing.Size(122, 30);
             this.cbFilterBy.TabIndex = 32;
@@ -154,7 +160,7 @@
             this.panel2.Controls.Add(this.lblTitleUnits);
             this.panel2.Controls.Add(this.dgvUnits);
             this.panel2.Controls.Add(this.dgvCategories);
-            this.panel2.Location = new System.Drawing.Point(723, 276);
+            this.panel2.Location = new System.Drawing.Point(723, 226);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(388, 283);
             this.panel2.TabIndex = 25;
@@ -317,7 +323,6 @@
             this.deleteToolStripMenuItem.Name = "deleteToolStripMenuItem";
             this.deleteToolStripMenuItem.Size = new System.Drawing.Size(169, 32);
             this.deleteToolStripMenuItem.Text = "الغاء التفعيل";
-            this.deleteToolStripMenuItem.Click += new System.EventHandler(this.deleteToolStripMenuItem_Click);
             // 
             // toolStripMenuItem2
             // 
@@ -343,6 +348,7 @@
             this.dgvProducts.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle9;
             this.dgvProducts.ColumnHeadersHeight = 40;
             this.dgvProducts.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            this.dgvProducts.ContextMenuStrip = this.cmsProducts;
             dataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
             dataGridViewCellStyle10.BackColor = System.Drawing.SystemColors.Window;
             dataGridViewCellStyle10.Font = new System.Drawing.Font("Times New Roman", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -353,7 +359,7 @@
             this.dgvProducts.DefaultCellStyle = dataGridViewCellStyle10;
             this.dgvProducts.EnableHeadersVisualStyles = false;
             this.dgvProducts.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(232)))), ((int)(((byte)(240)))));
-            this.dgvProducts.Location = new System.Drawing.Point(12, 80);
+            this.dgvProducts.Location = new System.Drawing.Point(12, 57);
             this.dgvProducts.Name = "dgvProducts";
             this.dgvProducts.ReadOnly = true;
             this.dgvProducts.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
@@ -372,8 +378,49 @@
             dataGridViewCellStyle12.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(27)))), ((int)(((byte)(36)))), ((int)(((byte)(48)))));
             this.dgvProducts.RowsDefaultCellStyle = dataGridViewCellStyle12;
             this.dgvProducts.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvProducts.Size = new System.Drawing.Size(690, 430);
+            this.dgvProducts.Size = new System.Drawing.Size(690, 452);
             this.dgvProducts.TabIndex = 30;
+            // 
+            // cmsProducts
+            // 
+            this.cmsProducts.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cmsProducts.ImageScalingSize = new System.Drawing.Size(25, 25);
+            this.cmsProducts.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.toolStripMenuItemAddProduct,
+            this.toolStripMenuItemUpdate,
+            this.toolStripMenuItemDelete,
+            this.toolStripSeparator1});
+            this.cmsProducts.Name = "contextMenuStrip1";
+            this.cmsProducts.Size = new System.Drawing.Size(164, 106);
+            // 
+            // toolStripMenuItemAddProduct
+            // 
+            this.toolStripMenuItemAddProduct.Image = ((System.Drawing.Image)(resources.GetObject("toolStripMenuItemAddProduct.Image")));
+            this.toolStripMenuItemAddProduct.Name = "toolStripMenuItemAddProduct";
+            this.toolStripMenuItemAddProduct.Size = new System.Drawing.Size(163, 32);
+            this.toolStripMenuItemAddProduct.Text = "اضافة منتج";
+            this.toolStripMenuItemAddProduct.Click += new System.EventHandler(this.toolStripMenuItemAddProduct_Click);
+            // 
+            // toolStripMenuItemUpdate
+            // 
+            this.toolStripMenuItemUpdate.Image = ((System.Drawing.Image)(resources.GetObject("toolStripMenuItemUpdate.Image")));
+            this.toolStripMenuItemUpdate.Name = "toolStripMenuItemUpdate";
+            this.toolStripMenuItemUpdate.Size = new System.Drawing.Size(163, 32);
+            this.toolStripMenuItemUpdate.Text = "تعديل";
+            this.toolStripMenuItemUpdate.Click += new System.EventHandler(this.toolStripMenuItemUpdate_Click);
+            // 
+            // toolStripMenuItemDelete
+            // 
+            this.toolStripMenuItemDelete.Image = ((System.Drawing.Image)(resources.GetObject("toolStripMenuItemDelete.Image")));
+            this.toolStripMenuItemDelete.Name = "toolStripMenuItemDelete";
+            this.toolStripMenuItemDelete.Size = new System.Drawing.Size(163, 32);
+            this.toolStripMenuItemDelete.Text = "حذف المنتج";
+            this.toolStripMenuItemDelete.Click += new System.EventHandler(this.toolStripMenuItemDelete_Click);
+            // 
+            // toolStripSeparator1
+            // 
+            this.toolStripSeparator1.Name = "toolStripSeparator1";
+            this.toolStripSeparator1.Size = new System.Drawing.Size(160, 6);
             // 
             // btnClose
             // 
@@ -384,7 +431,7 @@
             this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnClose.Font = new System.Drawing.Font("Times New Roman", 14.25F, System.Drawing.FontStyle.Bold);
             this.btnClose.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(27)))), ((int)(((byte)(36)))), ((int)(((byte)(48)))));
-            this.btnClose.Location = new System.Drawing.Point(12, 518);
+            this.btnClose.Location = new System.Drawing.Point(12, 515);
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(121, 41);
             this.btnClose.TabIndex = 45;
@@ -397,7 +444,7 @@
             // 
             this.listView1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.listView1.HideSelection = false;
-            this.listView1.Location = new System.Drawing.Point(723, 66);
+            this.listView1.Location = new System.Drawing.Point(723, 20);
             this.listView1.Name = "listView1";
             this.listView1.Size = new System.Drawing.Size(388, 156);
             this.listView1.TabIndex = 47;
@@ -411,7 +458,7 @@
             this.ClientSize = new System.Drawing.Size(1123, 568);
             this.Controls.Add(this.listView1);
             this.Controls.Add(this.btnClose);
-            this.Controls.Add(this.btnAddUser);
+            this.Controls.Add(this.btnAddProduct);
             this.Controls.Add(this.dgvProducts);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.lblFilter);
@@ -430,6 +477,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvCategories)).EndInit();
             this.cmsCategories.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvProducts)).EndInit();
+            this.cmsProducts.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -439,7 +487,7 @@
         private System.Windows.Forms.Label lblFilter;
         private System.Windows.Forms.TextBox txtFilterValue;
         private System.Windows.Forms.ComboBox cbFilterBy;
-        private System.Windows.Forms.Button btnAddUser;
+        private System.Windows.Forms.Button btnAddProduct;
         private System.Windows.Forms.Button btnAddCategory;
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.DataGridView dgvCategories;
@@ -454,5 +502,10 @@
         private System.Windows.Forms.ToolStripMenuItem deleteToolStripMenuItem;
         private System.Windows.Forms.ToolStripSeparator toolStripMenuItem2;
         private System.Windows.Forms.ListView listView1;
+        private System.Windows.Forms.ContextMenuStrip cmsProducts;
+        private System.Windows.Forms.ToolStripMenuItem toolStripMenuItemAddProduct;
+        private System.Windows.Forms.ToolStripMenuItem toolStripMenuItemUpdate;
+        private System.Windows.Forms.ToolStripMenuItem toolStripMenuItemDelete;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
     }
 }

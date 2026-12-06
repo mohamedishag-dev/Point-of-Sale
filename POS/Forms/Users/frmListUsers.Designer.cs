@@ -39,6 +39,7 @@
             this.إضافToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.updateToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.حذفToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.تغيركلمةالمرورToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.lblRecordsCount = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.btnAddUser = new System.Windows.Forms.Button();
@@ -91,7 +92,7 @@
             this.dgvUsers.DefaultCellStyle = dataGridViewCellStyle2;
             this.dgvUsers.EnableHeadersVisualStyles = false;
             this.dgvUsers.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(232)))), ((int)(((byte)(240)))));
-            this.dgvUsers.Location = new System.Drawing.Point(38, 95);
+            this.dgvUsers.Location = new System.Drawing.Point(12, 56);
             this.dgvUsers.Name = "dgvUsers";
             this.dgvUsers.ReadOnly = true;
             this.dgvUsers.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
@@ -110,7 +111,7 @@
             dataGridViewCellStyle4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(27)))), ((int)(((byte)(36)))), ((int)(((byte)(48)))));
             this.dgvUsers.RowsDefaultCellStyle = dataGridViewCellStyle4;
             this.dgvUsers.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvUsers.Size = new System.Drawing.Size(771, 330);
+            this.dgvUsers.Size = new System.Drawing.Size(826, 330);
             this.dgvUsers.TabIndex = 4;
             // 
             // cmsUsers
@@ -119,36 +120,44 @@
             this.cmsUsers.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.إضافToolStripMenuItem,
             this.updateToolStripMenuItem,
-            this.حذفToolStripMenuItem});
+            this.حذفToolStripMenuItem,
+            this.تغيركلمةالمرورToolStripMenuItem});
             this.cmsUsers.Name = "cmsUsers";
-            this.cmsUsers.Size = new System.Drawing.Size(121, 82);
+            this.cmsUsers.Size = new System.Drawing.Size(184, 130);
             // 
             // إضافToolStripMenuItem
             // 
             this.إضافToolStripMenuItem.Name = "إضافToolStripMenuItem";
-            this.إضافToolStripMenuItem.Size = new System.Drawing.Size(120, 26);
+            this.إضافToolStripMenuItem.Size = new System.Drawing.Size(183, 26);
             this.إضافToolStripMenuItem.Text = "إضاف";
             this.إضافToolStripMenuItem.Click += new System.EventHandler(this.إضافToolStripMenuItem_Click);
             // 
             // updateToolStripMenuItem
             // 
             this.updateToolStripMenuItem.Name = "updateToolStripMenuItem";
-            this.updateToolStripMenuItem.Size = new System.Drawing.Size(120, 26);
+            this.updateToolStripMenuItem.Size = new System.Drawing.Size(183, 26);
             this.updateToolStripMenuItem.Text = "تعديل";
             this.updateToolStripMenuItem.Click += new System.EventHandler(this.updateToolStripMenuItem_Click);
             // 
             // حذفToolStripMenuItem
             // 
             this.حذفToolStripMenuItem.Name = "حذفToolStripMenuItem";
-            this.حذفToolStripMenuItem.Size = new System.Drawing.Size(120, 26);
+            this.حذفToolStripMenuItem.Size = new System.Drawing.Size(183, 26);
             this.حذفToolStripMenuItem.Text = "حذف";
             this.حذفToolStripMenuItem.Click += new System.EventHandler(this.حذفToolStripMenuItem_Click);
+            // 
+            // تغيركلمةالمرورToolStripMenuItem
+            // 
+            this.تغيركلمةالمرورToolStripMenuItem.Name = "تغيركلمةالمرورToolStripMenuItem";
+            this.تغيركلمةالمرورToolStripMenuItem.Size = new System.Drawing.Size(183, 26);
+            this.تغيركلمةالمرورToolStripMenuItem.Text = "تغير كلمة المرور";
+            this.تغيركلمةالمرورToolStripMenuItem.Click += new System.EventHandler(this.تغيركلمةالمرورToolStripMenuItem_Click);
             // 
             // lblRecordsCount
             // 
             this.lblRecordsCount.Font = new System.Drawing.Font("Times New Roman", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblRecordsCount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(5)))), ((int)(((byte)(46)))), ((int)(((byte)(44)))));
-            this.lblRecordsCount.Location = new System.Drawing.Point(617, 440);
+            this.lblRecordsCount.Location = new System.Drawing.Point(617, 401);
             this.lblRecordsCount.Name = "lblRecordsCount";
             this.lblRecordsCount.Size = new System.Drawing.Size(69, 18);
             this.lblRecordsCount.TabIndex = 15;
@@ -160,7 +169,7 @@
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Times New Roman", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(27)))), ((int)(((byte)(36)))), ((int)(((byte)(48)))));
-            this.label1.Location = new System.Drawing.Point(692, 438);
+            this.label1.Location = new System.Drawing.Point(692, 399);
             this.label1.Name = "label1";
             this.label1.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.label1.Size = new System.Drawing.Size(117, 22);
@@ -176,7 +185,7 @@
             this.btnAddUser.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnAddUser.Font = new System.Drawing.Font("Times New Roman", 14.25F, System.Drawing.FontStyle.Bold);
             this.btnAddUser.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(27)))), ((int)(((byte)(36)))), ((int)(((byte)(48)))));
-            this.btnAddUser.Location = new System.Drawing.Point(38, 51);
+            this.btnAddUser.Location = new System.Drawing.Point(12, 12);
             this.btnAddUser.Name = "btnAddUser";
             this.btnAddUser.Size = new System.Drawing.Size(135, 38);
             this.btnAddUser.TabIndex = 17;
@@ -198,7 +207,7 @@
             "الكل",
             "المفعل",
             "الغير مفعل"});
-            this.cbIsActive.Location = new System.Drawing.Point(462, 55);
+            this.cbIsActive.Location = new System.Drawing.Point(491, 16);
             this.cbIsActive.Name = "cbIsActive";
             this.cbIsActive.Size = new System.Drawing.Size(121, 30);
             this.cbIsActive.TabIndex = 21;
@@ -210,7 +219,7 @@
             this.lblFilter.AutoSize = true;
             this.lblFilter.Font = new System.Drawing.Font("Times New Roman", 14.25F, System.Drawing.FontStyle.Bold);
             this.lblFilter.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(27)))), ((int)(((byte)(36)))), ((int)(((byte)(48)))));
-            this.lblFilter.Location = new System.Drawing.Point(772, 59);
+            this.lblFilter.Location = new System.Drawing.Point(801, 20);
             this.lblFilter.Name = "lblFilter";
             this.lblFilter.Size = new System.Drawing.Size(37, 22);
             this.lblFilter.TabIndex = 20;
@@ -221,7 +230,7 @@
             this.txtFilterValue.BackColor = System.Drawing.Color.White;
             this.txtFilterValue.Font = new System.Drawing.Font("Times New Roman", 14.25F, System.Drawing.FontStyle.Bold);
             this.txtFilterValue.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(27)))), ((int)(((byte)(36)))), ((int)(((byte)(48)))));
-            this.txtFilterValue.Location = new System.Drawing.Point(416, 58);
+            this.txtFilterValue.Location = new System.Drawing.Point(445, 19);
             this.txtFilterValue.Multiline = true;
             this.txtFilterValue.Name = "txtFilterValue";
             this.txtFilterValue.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
@@ -247,7 +256,7 @@
             "الهاتق",
             "الايميل",
             "مفعل"});
-            this.cbFilterBy.Location = new System.Drawing.Point(589, 55);
+            this.cbFilterBy.Location = new System.Drawing.Point(618, 16);
             this.cbFilterBy.Name = "cbFilterBy";
             this.cbFilterBy.Size = new System.Drawing.Size(167, 30);
             this.cbFilterBy.TabIndex = 19;
@@ -262,7 +271,7 @@
             this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnClose.Font = new System.Drawing.Font("Times New Roman", 14.25F, System.Drawing.FontStyle.Bold);
             this.btnClose.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(27)))), ((int)(((byte)(36)))), ((int)(((byte)(48)))));
-            this.btnClose.Location = new System.Drawing.Point(38, 431);
+            this.btnClose.Location = new System.Drawing.Point(38, 392);
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(121, 41);
             this.btnClose.TabIndex = 44;
@@ -341,7 +350,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(850, 488);
+            this.ClientSize = new System.Drawing.Size(850, 448);
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.cbIsActive);
             this.Controls.Add(this.lblFilter);
@@ -391,5 +400,6 @@
         private System.Windows.Forms.ToolStripSeparator toolStripMenuItem2;
         private System.Windows.Forms.ToolStripMenuItem sendEmailToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem phoneCallToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem تغيركلمةالمرورToolStripMenuItem;
     }
 }

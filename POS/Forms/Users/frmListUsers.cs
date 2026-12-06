@@ -18,7 +18,6 @@ namespace POS
         {
             InitializeComponent();
             _userService = userService;
-
         }
 
         private void frmListUsers_Load(object sender, EventArgs e)
@@ -38,7 +37,7 @@ namespace POS
                 dgvUsers.Columns[0].Width = 50;
 
                 dgvUsers.Columns[1].HeaderText = "الاسم الكامل";
-                dgvUsers.Columns[1].Width = 130;
+                dgvUsers.Columns[1].Width = 150;
 
                 dgvUsers.Columns[2].HeaderText = "اسم المستخدم";
                 dgvUsers.Columns[2].Width = 70;
@@ -53,7 +52,7 @@ namespace POS
                 dgvUsers.Columns[5].Width = 80;
 
                 dgvUsers.Columns[6].HeaderText = "الادوار";
-                dgvUsers.Columns[6].Width = 50;
+                dgvUsers.Columns[6].Width = 80;
 
                 dgvUsers.Columns[7].HeaderText = "مفعل";
                 dgvUsers.Columns[7].Width = 50;
@@ -97,7 +96,6 @@ namespace POS
                 lblRecordsCount.Text = dgvUsers.Rows.Count.ToString();
 
             }
-
 
         }
 
@@ -199,7 +197,7 @@ namespace POS
         private void updateToolStripMenuItem_Click(object sender, EventArgs e)
         {
             var frm = POS.Program.ServiceProvider.GetRequiredService<frmAddUpdateUser>();
-            frm.UserID = (int)dgvUsers.CurrentRow.Cells[0].Value;
+            frm.userID = (int)dgvUsers.CurrentRow.Cells[0].Value;
             frm.Mode = enMode.Update;
             frm.ShowDialog();
             frmListUsers_Load(null, null);
@@ -215,8 +213,25 @@ namespace POS
 
         private void حذفToolStripMenuItem_Click(object sender, EventArgs e)
         {
+
+            if (MessageBox.Show("هل أنت متأكد أنك تريد حذف المستخدم [" + dgvUsers.CurrentRow.Cells[0].Value + "]؟",
+                "تأكيد الحذف", MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK)
+            {
+                if (_userService.Delete((int)dgvUsers.CurrentRow.Cells[0].Value))
+                {
+                    MessageBox.Show("تم حذف المستخدم بنجاح.", "تم بنجاح", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    frmListUsers_Load(null, null);
+                }
+                else
+                    MessageBox.Show("لم يتم حذف المستخدم لأن هناك بيانات مرتبطة به.", "خطأ", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+
+        }
+
+        private void تغيركلمةالمرورToolStripMenuItem_Click(object sender, EventArgs e)
+        {
             var frm = POS.Program.ServiceProvider.GetRequiredService<frmChangePassword>();
-            frm.UserID = (int)dgvUsers.CurrentRow.Cells[0].Value;
+            frm.userID = (int)dgvUsers.CurrentRow.Cells[0].Value;
             frm.ShowDialog();
         }
     }

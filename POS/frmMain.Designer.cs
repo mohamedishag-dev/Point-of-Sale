@@ -259,6 +259,7 @@
             this.btnPurchases.TabIndex = 8;
             this.btnPurchases.Text = "قائمة المشتريات";
             this.btnPurchases.UseVisualStyleBackColor = false;
+            this.btnPurchases.Click += new System.EventHandler(this.btnPurchases_Click);
             // 
             // btnCashier
             // 

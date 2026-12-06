@@ -8,8 +8,8 @@ namespace POS.Users
 {
     public partial class frmChangePassword : Form
     {
-        private UserDto _UserDto;
-        public int UserID = -1;
+        private UserDto _user;
+        public int userID = -1;
         private IUserService _userService;
 
         public frmChangePassword(IUserService userService)
@@ -18,15 +18,15 @@ namespace POS.Users
             _userService = userService;
         }
 
-        private void frmChangePassword2_Load(object sender, EventArgs e)
+        private void frmChangePassword_Load(object sender, EventArgs e)
         {
 
-            _UserDto = _userService.GetUserByID(UserID);
-            if (_UserDto == null)
+            _user = _userService.GetUserByID(userID);
+            if (_user == null)
             {
-                this.UserID = -1;
+                this.userID = -1;
                 ResetUserInfo();
-                MessageBox.Show("لا يوجد مستخدم برقم المستخدم = " + _UserDto.UserID.ToString(), "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("لا يوجد مستخدم برقم المستخدم = " + _user.UserID.ToString(), "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             else
@@ -36,22 +36,21 @@ namespace POS.Users
 
         private void _FillUserInfo()
         {
-            UserID = _UserDto.UserID;
-            lblUserID.Text = _UserDto.UserID.ToString();
-            lblFullName.Text = _UserDto.FullName;
-            lblUsername.Text = _UserDto.Username;
-            lblPhone.Text = _UserDto.Phone;
-            lblEmail.Text = _UserDto.Email;
+            userID = _user.UserID;
+            lblUserID.Text = _user.UserID.ToString();
+            lblFullName.Text = _user.FullName;
+            lblUsername.Text = _user.Username;
+            lblPhone.Text = _user.Phone;
+            lblEmail.Text = _user.Email;
 
-            lblAddress.Text = _UserDto.Address;
-            lblRoleName.Text = _UserDto.Role.RoleName;
-            // _LoadPresonImage();
+            lblAddress.Text = _user.Address;
+            lblRoleName.Text = _user.Role.RoleName;
 
         }
 
         public void ResetUserInfo()
         {
-            UserID = -1;
+            userID = -1;
             lblUserID.Text = "N/A";
             lblFullName.Text = "[????]";
             lblUsername.Text = "[????]";
@@ -87,7 +86,7 @@ namespace POS.Users
 
             try
             {
-                bool success = _userService.ChangePassword(UserID, txtCrruentPassword.Text, txtNewPassword.Text);
+                bool success = _userService.ChangePassword(userID, txtCrruentPassword.Text, txtNewPassword.Text);
 
                 if (success)
                 {
@@ -106,6 +105,7 @@ namespace POS.Users
 
         private void txtCrruentPassword_Validating(object sender, System.ComponentModel.CancelEventArgs e)
         {
+           
             if (string.IsNullOrEmpty(txtCrruentPassword.Text.Trim()))
             {
                 e.Cancel = true;

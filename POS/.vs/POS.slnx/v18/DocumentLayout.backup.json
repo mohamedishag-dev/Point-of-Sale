@@ -3,12 +3,7 @@
   "WorkspaceRootPath": "D:\\ProgrammingAdvices\\Projects\\Point-of-Sale\\POS\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{FF2612FD-7F4C-431A-965F-363FB4C1430E}|POS.csproj|D:\\ProgrammingAdvices\\Projects\\Point-of-Sale\\POS\\forms\\products\\frmaddproduct.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{FF2612FD-7F4C-431A-965F-363FB4C1430E}|POS.csproj|solutionrelative:forms\\products\\frmaddproduct.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{FF2612FD-7F4C-431A-965F-363FB4C1430E}|POS.csproj|D:\\ProgrammingAdvices\\Projects\\Point-of-Sale\\POS\\forms\\products\\frmaddproduct.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{FF2612FD-7F4C-431A-965F-363FB4C1430E}|POS.csproj|solutionrelative:forms\\products\\frmaddproduct.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+      "AbsoluteMoniker": "D:0:0:{CB4358CB-1AD2-401D-959C-F2FF46F421A3}|..\\POS_DataAccess\\POS_DataAccess.csproj|d:\\programmingadvices\\projects\\point-of-sale\\pos_dataaccess\\settings\\dependencyinjection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -23,28 +18,15 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "frmAddProduct.cs",
-              "DocumentMoniker": "D:\\ProgrammingAdvices\\Projects\\Point-of-Sale\\POS\\Forms\\Products\\frmAddProduct.cs",
-              "RelativeDocumentMoniker": "Forms\\Products\\frmAddProduct.cs",
-              "ToolTip": "D:\\ProgrammingAdvices\\Projects\\Point-of-Sale\\POS\\Forms\\Products\\frmAddProduct.cs*",
-              "RelativeToolTip": "Forms\\Products\\frmAddProduct.cs*",
-              "ViewState": "AgIAAIwAAAAAAAAAAADwv48AAAAoAAAAAAAAAA==",
+              "Title": "DependencyInjection.cs",
+              "DocumentMoniker": "D:\\ProgrammingAdvices\\Projects\\Point-of-Sale\\POS_DataAccess\\Settings\\DependencyInjection.cs",
+              "RelativeDocumentMoniker": "..\\POS_DataAccess\\Settings\\DependencyInjection.cs",
+              "ToolTip": "D:\\ProgrammingAdvices\\Projects\\Point-of-Sale\\POS_DataAccess\\Settings\\DependencyInjection.cs",
+              "RelativeToolTip": "..\\POS_DataAccess\\Settings\\DependencyInjection.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-23T14:02:57.949Z",
+              "WhenOpened": "2026-12-04T23:18:56.804Z",
               "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "frmAddProduct.cs [Design]",
-              "DocumentMoniker": "D:\\ProgrammingAdvices\\Projects\\Point-of-Sale\\POS\\Forms\\Products\\frmAddProduct.cs",
-              "RelativeDocumentMoniker": "Forms\\Products\\frmAddProduct.cs",
-              "ToolTip": "D:\\ProgrammingAdvices\\Projects\\Point-of-Sale\\POS\\Forms\\Products\\frmAddProduct.cs [Design]*",
-              "RelativeToolTip": "Forms\\Products\\frmAddProduct.cs [Design]*",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-23T12:11:40.189Z",
-              "EditorCaption": " [Design]",
               "OwnerCaption": "%2"
             }
           ]
